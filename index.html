@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Family Tree Tracer - Your Trusted Family Historian | Genealogy Services</title>
+    <meta name="description" content="Professional genealogy services specializing in family history research, DNA analysis, and custom heritage keepsakes. 40+ years of expertise serving families nationwide.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon.png">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #A8B89A 0%, #8FA885 50%, #A8B89A 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.95);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #5A6B4A;
+        }
+
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .cta-button {
+            background: #4A6B7A;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            background: #3A5A6A;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.9);
+            margin: 6rem 0 2rem 0;
+            border-radius: 15px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: #666;
+        }
+
+        .hero em {
+            font-style: italic;
+            white-space: nowrap;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 0.5rem 0 1rem 0;
+        }
+
+        .services h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .service-card {
+            backdrop-filter: blur(5px);
+            background: rgba(240,240,240,0.9);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            background: rgba(250,250,250,0.95);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: #5A6B4A;
+            margin-bottom: 1rem;
+        }
+
+        .service-icon img {
+            width: 3rem;
+            height: 3rem;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Why Choose Section */
+        .why-choose {
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.9);
+            padding: 2rem 0 4rem 0;
+            margin: 0.5rem 0 2rem 0;
+            border-radius: 15px;
+        }
+
+        .why-choose h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 0.2rem;
+            color: #333;
+        }
+
+        .why-choose-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .sherri-photo {
+            text-align: center;
+        }
+
+        .sherri-photo img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #5A6B4A;
+        }
+
+        .why-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .why-content p {
+            margin-bottom: 1.2rem;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .credentials {
+            margin-top: 1.5rem;
+        }
+
+        .credentials h3 {
+            color: #5A6B4A;
+            margin-bottom: 0.5rem;
+        }
+
+        .credentials ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .credentials li {
+            margin-bottom: 0.3rem;
+            color: #666;
+        }
+
+        .credentials li::before {
+            content: "✓ ";
+            color: #5A6B4A;
+            font-weight: bold;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .pricing h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .pricing p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .pricing .cta-button {
+            margin-top: 2rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.9);
+            padding: 2rem 0 4rem 0;
+            margin: 2rem 0;
+            border-radius: 15px;
+        }
+
+        .testimonials h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial {
+            background: rgba(248,248,248,0.8);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #5A6B4A;
+        }
+
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: #555;
+        }
+
+        .testimonial .author {
+            font-weight: bold;
+            color: #5A6B4A;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 2rem 0 4rem 0;
+        }
+
+        .contact h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .contact-form {
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.9);
+            padding: 3rem;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4A6B7A;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        .form-submit {
+            text-align: center;
+        }
+
+        .submit-button {
+            background: #4A6B7A;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .submit-button:hover {
+            background: #3A5A6A;
+        }
+
+        .submit-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Hidden honeypot field */
+        .bot-field {
+            display: none;
+        }
+
+        /* Success message */
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            border: 1px solid #c3e6cb;
+        }
+
+        /* Footer */
+        footer {
+            backdrop-filter: blur(10px);
+            background: rgba(90,90,90,0.95);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #A68B5B;
+        }
+
+        .footer-section p {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: #A68B5B;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .services h2,
+            .contact h2 {
+                font-size: 2rem;
+            }
+
+            .why-choose-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .sherri-photo img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <img src="ftt-logo.png" alt="The Family Tree Tracer Logo">
+                    <span class="logo-text">The Family Tree Tracer</span>
+                </a>
+                <a href="mailto:info@thefamilytreetracer.com" class="cta-button">info@thefamilytreetracer.com</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h1>Your Trusted Family Historian - Helping Uncover Your Ancestral Heritage</h1>
+                <p>From research to beautiful family keepsakes - preserving your heritage <em>for generations</em></p>
+                <a href="#contact" class="cta-button">Schedule Your Free 30-Minute Consultation</a>
+            </section>
+
+            <!-- Services Section -->
+            <section class="services">
+                <h2>Our Genealogy Services</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">🔍</div>
+                        <h3>Family History Research</h3>
+                        <p>Traditional genealogical research, record analysis, and breaking through brick walls. We uncover your ancestors' stories using proven research methodologies and extensive database knowledge.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🧬</div>
+                        <h3>DNA Analysis & Interpretation</h3>
+                        <p>DNA test analysis, match research, and unknown parentage cases. Let us help you understand your genetic genealogy results and connect with living relatives.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">📖</div>
+                        <h3>Family Story Writing</h3>
+                        <p>Narrative family histories, legacy preservation, and research reports. We transform genealogical data into compelling stories that bring your ancestors to life.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <img src="tree-icon.png" alt="Custom Family Tree Art">
+                        </div>
+                        <h3>Custom Family Keepsakes</h3>
+                        <p>Professional heritage binders and heirloom family tree art pieces. Beautiful, frameable family trees and comprehensive heritage documentation for your family legacy.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">📚</div>
+                        <h3>Genealogy Education & Coaching</h3>
+                        <p>One-on-one mentoring, workshops, software training, and research methodology. Learn the skills to become an effective family history researcher yourself.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">💻</div>
+                        <h3>Technology Integration</h3>
+                        <p>AI tools training, platform optimization, and modern research strategies. Stay current with the latest genealogy technology and research innovations.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why Choose Section -->
+            <section class="services">
+                <h2>Why Choose The Family Tree Tracer?</h2>
+            </section>
+            <section class="why-choose">
+                <div class="container">
+                    <div class="why-choose-content">
+                        <div class="sherri-photo">
+                            <img src="sherri-photo.jpg" alt="Sherri Ahmadzadeh, Professional Genealogist">
+                        </div>
+                        <div class="why-content">
+                            <p>Hi, I'm Sherri Ahmadzadeh, and I've been passionate about genealogy for over 40 years. My journey began in 1982 when my grandmother shared captivating family stories that sparked a lifelong dedication to uncovering and preserving family histories.</p>
+                            
+                            <p>Combining systematic research precision from my NASA and marketing career with warm, approachable guidance, I help families discover their heritage without the confusion of genealogy jargon. I specialize in both traditional research methods and modern DNA analysis, with particular experience in Southern U.S. records and repositories.</p>
+                            
+                            <p>As a certified genealogist from Boston University and active member of professional genealogy organizations, I bring both expertise and genuine care to every family's unique story. Whether you're just starting your research or need help breaking through stubborn brick walls, I'm here to guide you every step of the way.</p>
+                            
+                            <div class="credentials">
+                                <h3>Professional Credentials & Expertise</h3>
+                                <ul>
+                                    <li>Certificate in Genealogical Research, Boston University</li>
+                                    <li>Association of Professional Genealogists (APG) member</li>
+                                    <li>DNA Special Interest Group leader</li>
+                                    <li>Contributor to PBS "Finding Your Roots"</li>
+                                    <li>40+ years of genealogy research experience</li>
+                                    <li>Technology-forward approach with AI tools expertise</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pricing Section -->
+            <section class="pricing">
+                <h2>Investment in Your Family Legacy</h2>
+                <p>Pricing for basic research services starts at $75/hour with a 5-hour minimum.</p>
+                <p>Contact us to discuss your specific project needs and receive a customized quote tailored to your genealogy goals.</p>
+                <a href="#contact" class="cta-button">Get Your Custom Quote</a>
+            </section>
+
+            <!-- Testimonials Section -->
+            <section class="testimonials">
+                <h2>What Families Are Saying</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial">
+                        <p>"Sherri's systematic approach and attention to detail helped us break through a brick wall that had puzzled our family for decades. The heritage binder she created is now our most treasured family possession."</p>
+                        <div class="author">— Troy W.</div>
+                    </div>
+                    <div class="testimonial">
+                        <p>"The DNA analysis Sherri provided solved a family mystery that went back three generations. Her ability to explain complex genetic connections in simple terms made all the difference."</p>
+                        <div class="author">— Greg S.</div>
+                    </div>
+                    <div class="testimonial">
+                        <p>"Working with Sherri was like having a detective, historian, and artist all in one. The family tree art piece she created is absolutely stunning and now hangs proudly in our home."</p>
+                        <div class="author">— Linda B.</div>
+                    </div>
+                    <div class="testimonial">
+                        <p>"Sherri's coaching sessions transformed me from a confused beginner to a confident family researcher. Her patient teaching style and technology expertise were invaluable."</p>
+                        <div class="author">— Linda P.</div>
+                    </div>
+                    <div class="testimonial">
+                        <p>"The family history narrative Sherri wrote brought our ancestors to life in ways we never imagined. It's become a cherished heirloom that we'll pass down for generations."</p>
+                        <div class="author">— Lauren M.</div>
+                    </div>
+                    <div class="testimonial">
+                        <p>"Sherri's professional background really shows in her organized approach to research. She delivered exactly what she promised, on time and beautifully presented."</p>
+                        <div class="author">— Ron B.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section class="contact" id="contact">
+                <h2>Start Your Family History Journey</h2>
+                <form class="contact-form" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+                    
+                    <!-- Honeypot field for spam protection -->
+                    <div class="bot-field">
+                        <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+                    </div>
+                    
+                    <!-- Success message -->
+                    <div class="success-message" id="success-message">
+                        Thank you for your message! We'll be in touch within 24 hours to schedule your free consultation.
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="name">Full Name <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service">Primary Service Interest <span class="required">*</span></label>
+                        <select id="service" name="service" required>
+                            <option value="">Select a service...</option>
+                            <option value="Family History Research">Family History Research</option>
+                            <option value="DNA Analysis & Interpretation">DNA Analysis & Interpretation</option>
+                            <option value="Family Story Writing">Family Story Writing</option>
+                            <option value="Custom Family Keepsakes">Custom Family Keepsakes</option>
+                            <option value="Genealogy Education & Coaching">Genealogy Education & Coaching</option>
+                            <option value="Technology Integration">Technology Integration</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="details">Share any relevant details about your project</label>
+                        <textarea id="details" name="details" placeholder="Tell us about your family history goals, specific ancestors you're researching, or any challenges you've encountered..."></textarea>
+                    </div>
+                    
+                    <div class="form-submit">
+                        <button type="submit" class="submit-button" id="submit-btn">Schedule My Free Consultation</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <p>Phone: <a href="tel:254-300-8131">254-300-8131</a></p>
+                    <p>Email: <a href="mailto:info@thefamilytreetracer.com">info@thefamilytreetracer.com</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Service Area</h3>
+                    <p>Serving families nationwide with specialty expertise in Southern U.S. research</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Free Consultation</h3>
+                    <p>Every project begins with a complimentary 30-minute consultation to discuss your family history goals</p>
+                </div>
+            </div>
+            <p>&copy; 2025 The Family Tree Tracer. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission handling
+        document.querySelector('form[name="contact"]').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submit-btn');
+            const successMessage = document.getElementById('success-message');
+            const form = this;
+            
+            // Disable submit button and show loading state
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+            
+            // Create FormData object
+            const formData = new FormData(form);
+            
+            // Submit to Netlify
+            fetch('/', {
+                method: 'POST',
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: new URLSearchParams(formData).toString()
+            })
+            .then(() => {
+                // Show success message
+                successMessage.style.display = 'block';
+                form.reset();
+                
+                // Scroll to success message
+                successMessage.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            })
+            .catch((error) => {
+                alert('Sorry, there was an error sending your message. Please try again or call us directly at 254-300-8131.');
+                console.error('Error:', error);
+            })
+            .finally(() => {
+                // Re-enable submit button
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Schedule My Free Consultation';
+            });
+        });
+    </script>
+</body>
+</html>
